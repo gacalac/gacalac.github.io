@@ -91,3 +91,4 @@ It has **not** been run on a real iPad. Please check these on one:
 4. Save to File, then Open File.
 5. Copy Slopes, then paste into Sheet 2 of a new graph (press and hold a cell, then Paste).
 6. Rotate the iPad and check that the page refits.
+7.  
