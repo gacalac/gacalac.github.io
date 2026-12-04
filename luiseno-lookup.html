@@ -204,6 +204,8 @@
   .ref th, .ref td { text-align: left; vertical-align: top; padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--line); }
   .ref thead th { color: var(--muted); font-weight: 400; font-size: 0.92rem; }
   .ref tbody th { font-weight: 400; width: 28%; }
+  .ref table.chart { display: block; overflow-x: auto; }
+  @media (max-width: 560px) { .ref .chart th, .ref .chart td { padding: 0.5rem 0.55rem; } .ref .chart td { font-size: 1.1rem !important; } .ref tbody th { width: auto; } }
   .ref .chart td { font-size: 1.3rem; color: var(--accent); line-height: 1.4; }
   .ref .chart td .d { font-family: "Source Sans 3", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-left: 0.3rem; white-space: nowrap; }
   .ref .rules { margin: 0; padding: 0.8rem 0.9rem 0.2rem 2rem; font-size: 0.98rem; }
@@ -268,26 +270,29 @@
 
 
   <details class="ref" id="ref">
-    <summary>Equative forms: am / are / is, was / were</summary>
+    <summary>Equative forms: am / are / is, was / were, will be</summary>
     <table class="chart">
-      <thead><tr><th scope="col">Subject</th><th scope="col">Now</th><th scope="col">Was</th></tr></thead>
+      <thead><tr><th scope="col">Subject</th><th scope="col">Now</th><th scope="col">Was</th><th scope="col">Will be</th></tr></thead>
       <tbody>
-        <tr><th scope="row">I</th><td class="lu">nóon</td><td class="lu">nóonil</td></tr>
-        <tr><th scope="row">you</th><td class="lu">'ómmup</td><td class="lu">'ómpil</td></tr>
-        <tr><th scope="row">he / she / it</th><td class="lu">'ivíp <span class="d">very near</span><br>'óonop <span class="d">near</span><br>pó''up <span class="d">mid</span><br>wunáalup <span class="d">far</span></td><td class="lu">pó'pil</td></tr>
-        <tr><th scope="row">we</th><td class="lu">cháamcha</td><td class="lu">cháamchamil</td></tr>
-        <tr><th scope="row">you guys</th><td class="lu">'omómmum</td><td class="lu">'omómmil</td></tr>
-        <tr><th scope="row">they</th><td class="lu">'ivímpum <span class="d">very near</span><br>'óonomumpum <span class="d">near</span><br>pomómpum <span class="d">mid</span><br>wunáalumpum <span class="d">far</span></td><td class="lu">pomómmil</td></tr>
+        <tr><th scope="row">I</th><td class="lu">nóon</td><td class="lu">nóonil</td><td class="lu">nóonupo</td></tr>
+        <tr><th scope="row">you</th><td class="lu">'ómmup</td><td class="lu">'ómpil</td><td class="lu">'ómmup <span class="d">same as now</span></td></tr>
+        <tr><th scope="row">he / she / it</th><td class="lu">'ivíp <span class="d">very near</span><br>'óonop <span class="d">near</span><br>pó''up <span class="d">mid</span><br>wunáalup <span class="d">far</span></td><td class="lu">pó'pil</td><td class="lu">pó'po</td></tr>
+        <tr><th scope="row">we</th><td class="lu">cháamcha</td><td class="lu">cháamchamil</td><td class="lu">cháamchapo</td></tr>
+        <tr><th scope="row">you guys</th><td class="lu">'omómmum</td><td class="lu">'omómmil</td><td class="lu">'omómmo</td></tr>
+        <tr><th scope="row">they</th><td class="lu">'ivímpum <span class="d">very near</span><br>'óonomumpum <span class="d">near</span><br>pomómpum <span class="d">mid</span><br>wunáalumpum <span class="d">far</span></td><td class="lu">pomómmil</td><td class="lu">pomómmo</td></tr>
       </tbody>
     </table>
     <ul class="rules">
       <li><span class="lu">Nóon</span> is <span class="lu">nóo</span> plus the equative suffix <span class="lu">-n</span>. The suffix goes on the first stressed word of the sentence and is used only after a vowel or a <span class="lu">y</span>. After any other consonant it drops: <span class="lu">Konókniyk nóo pó'kwaq.</span></li>
       <li>The present forms can stand alone with a noun or adjective: <span class="lu">Nóon 'atáax.</span> (I am a human being.)</li>
+      <li>The future forms (the future-habitual noun-tense suffixes, Book 8, Lesson 18) also need a verb after the noun or adjective: <span class="lu">míyxmaan</span> “will be.” <span class="lu">Míyx</span> has no simple future. Example: <span class="lu">Poşóopo 'aşó'şush míyxmaan.</span> (The flower will be yellow.) <span class="lu">'Ómmup 'atáax míyxmaan.</span> (You will be a human being.) The books give one future form for “he / she / it” and one for “they,” with no near / far choice.</li>
+      <li>The future suffix goes on the first word of the sentence, as with the others: <span class="lu">Nóonupo téng'alkat míyxmaan.</span> (I will be a doctor.) <span class="lu">'Omómmo</span> (you guys) and <span class="lu">pomómmo</span> (they) end alike, so it can help to add the pronoun <span class="lu">'omóm</span> or <span class="lu">pomóm</span> to make it clear.</li>
+      <li>“Used to be” takes <span class="lu">míyxuk</span> with the same past forms as “was”: <span class="lu">Poşóopil 'aşó'şush míyxuk.</span> (The flower used to be yellow.)</li>
       <li>The past forms need <span class="lu">míyquş</span> after the noun or adjective: <span class="lu">Nóonil 'atáax míyquş.</span> (I was a human being.)</li>
       <li>To ask a question, drop the suffix and add the question word: <span class="lu">Nóo şun 'éxmawish?</span> (Am I dirty?), <span class="lu">'Óm şu no'ó'nan?</span> (Are you my friend?), <span class="lu">Cháam şush páapavichum?</span> (Are we thirsty?)</li>
       <li>With plural subjects the adjective takes a plural form, such as <span class="lu">háqmawichum</span> (hungry, animate plural).</li>
     </ul>
-    <p class="src-note">From Book 7, <span class="lu">Háx şu 'Óono</span> (LUS200).</p>
+    <p class="src-note">From Book 7, <span class="lu">Háx şu 'Óono</span> (LUS200), and Book 8, Lessons 18 and 20.</p>
   </details>
 
   <details class="ref" id="vref">
@@ -2767,8 +2772,9 @@ buildVerbList();
 $('note').textContent = 'Built from the course vocabulary lists (Book 8 and the glossary) and the rules in Books 3, 5, 7 and 8: ' +
   new Set(DATA.map(d => d[1])).size + ' Luiseño words, ' + VERBS.size + ' verbs, ' + NOUNS.size + ' nouns with known noun suffixes and ' + ADJS.size + ' adjectives. Check unfamiliar forms against the lessons before using them in a sentence.';
 /*CHANGELOG-START*/
-const APP_VERSION = '1.8';
+const APP_VERSION = '1.9';
 const CHANGELOG = [
+  { v: '1.9', d: '2026-12-03', items: ['The equative chart now has a “Will be” column (nóonupo, ’ómmup, pó’po, cháamchapo, ’omómmo, pomómmo) and notes on míyxmaan and míyxuk, from Book 8, Lessons 18 and 20.'] },
   { v: '1.8', d: '2026-11-25', items: ['Added this version history and the version number in the header.'] },
   { v: '1.7', d: '2026-11-22', items: [
     'Irregular verbs now come from the books (Book 8, Lessons 16 to 20): míyx, híx, ’áaw, qál, qáala, wón, ’áax, món, plus stress-shift futures and past usitatives (míyxuk, ’áaxuk).',
