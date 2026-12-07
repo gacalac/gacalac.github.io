@@ -269,6 +269,22 @@
   <div id="out" aria-live="polite"></div>
 
 
+  <details class="ref" id="pref">
+    <summary>Practice: verb forms, “am / are / is”, and vocabulary</summary>
+    <p class="src-note">Questions are made fresh each round from the app’s own verb tables, equative chart and word lists. Accents and apostrophes can be left out when you type.</p>
+    <div class="modes" role="group" aria-label="Practice topic" id="ptopics">
+      <button type="button" data-t="form" aria-pressed="true">Verb forms</button>
+      <button type="button" data-t="equ" aria-pressed="false">Am / are / is</button>
+      <button type="button" data-t="vocab" aria-pressed="false">Vocabulary</button>
+    </div>
+    <div id="pbody" style="margin-top:1rem">
+      <p id="pq" style="font-size:1.05rem;margin:.4rem 0"></p>
+      <div id="pans"></div>
+      <p id="pfb" aria-live="polite" style="min-height:1.5em"></p>
+      <p><button type="button" id="pnext" hidden>Next</button> <span id="pscore" class="src-note"></span></p>
+    </div>
+  </details>
+
   <details class="ref" id="ref">
     <summary>Equative forms: am / are / is, was / were, will be</summary>
     <table class="chart">
@@ -682,9 +698,9 @@ const IRREG_FORMS = {
     n: { presHab: 'most often used in questions and short sentences, Lesson 17' } },
   "'áaw": { full: true, gloss: 'be located (one person or animal)', f: {inc: "'áawlowut",  presSg: "'áawq", presPl: 'qálwun', presHab: "'áa'ma", impf: "'áawquş", pret: null, futHab: "'áa'maan", futHabAlt: "'áawmaan", futSimple: "'áawun", cmdSg: "'áa'ma", cmdPl: 'qálmayam', usit: "'áaw'ichuk" },
     n: { pret: 'the books give no simple past of this verb', presPl: 'several people or animals use qál', impf: 'regular -quş ending, Book 7, Lesson 14', cmdPl: "'áa'ma has no plural; the plural command comes from qál", futHabAlt: "regular but less common, Lesson 18", presHab: 'irregular, Lesson 17' } },
-  'qál': { full: true, gloss: 'be located (several people or animals, or one thing)', f: {incPl: 'qálkutum',  presSg: 'qáala', presPl: 'qálwun', presHab: 'qálma', impf: 'qálquş', pret: null, futHab: 'qálmaan', futSimple: 'qalón', futSimpleAlt: 'qállun', cmdSg: null, cmdPl: 'qálmayam', usit: 'qálluk' },
+  'qál': { full: true, gloss: 'be located (several people or animals, or one thing)', f: {inc: 'qállowut', incPl: 'qálkutum',  presSg: 'qáala', presPl: 'qálwun', presHab: 'qálma', impf: 'qálquş', pret: null, futHab: 'qálmaan', futSimple: 'qalón', futSimpleAlt: 'qállun', cmdSg: null, cmdPl: 'qálmayam', usit: 'qálluk' },
     n: { pret: 'the books give no simple past of this verb', presSg: 'one inanimate thing', presHab: 'regular -ma; Lesson 17 lists only míyxma, híyxma and ’áa’ma as irregular', impf: 'regular -quş ending', futSimple: 'qalón is the more common form, Lesson 20', cmdSg: "the singular command is ’áa’ma (one person or animal)" } },
-  'qáala': { full: true, gloss: 'be located (one inanimate thing)', f: { presSg: 'qáala', presPl: null, presHab: 'qálma', impf: 'qálquş', pret: null, futHab: 'qálmaan', futSimple: 'qalón', futSimpleAlt: 'qállun', cmdSg: null, cmdPl: null, usit: 'qálluk' },
+  'qáala': { full: true, gloss: 'be located (one inanimate thing)', f: {inc: 'qállowut',  presSg: 'qáala', presPl: null, presHab: 'qálma', impf: 'qálquş', pret: null, futHab: 'qálmaan', futSimple: 'qalón', futSimpleAlt: 'qállun', cmdSg: null, cmdPl: null, usit: 'qálluk' },
     n: { pret: 'the books give no simple past of this verb', presPl: 'inanimate nouns have no plural form', presHab: 'the forms follow qál (regular -ma)', impf: 'regular -quş ending', futSimple: 'qalón is the more common form, Lesson 20' } },
   'wón': { full: true, gloss: 'be located (several inanimate things)', f: {inc: 'wónlowut', incPl: 'wónkutum',  presSg: 'wónq', presPl: 'wónq', presHab: 'wónma', impf: 'wónquş', pret: null, futHab: 'wónmaan', futSimple: 'wonón', cmdSg: null, cmdPl: null, usit: 'wonúk' },
     n: { pret: 'the books give no simple past of this verb', presHab: 'regular -ma ending', impf: 'regular -quş ending', futHab: 'regular -maan ending', futSimple: 'the stress moves to the ending, Lesson 20', usit: 'the stress moves to the ending, Book 7, Lesson 22' } },
@@ -1655,7 +1671,7 @@ function tryEquative(raw) {
   return { parts, verb: null, alts: [], notes: [...new Set(notes)], text: parts.map(p => p.out).join(' '), equative: true };
 }
 
-let ORDER_SOV = false;   // 'hyb' puts objects before the verb and place phrases after it
+let ORDER_SOV = 'hyb';   // 'hyb' puts objects before the verb and place phrases after it
 function buildSentence(raw) {
   const eqs = tryEquative(raw);
   if (eqs) return eqs;
@@ -1744,7 +1760,7 @@ function buildSentence(raw) {
   const dictNoun = nsr.flags.dictNoun;
   const animKnown = !c.imperative && c.subject && c.subject.entry;
   if (!c.imperative && c.plural && c.tense === 'presSg' && !animKnown && (!c.subject.person || c.subject.person === '3p')) notes.push('If the subject is an inanimate thing (such as a computer), even a plural one takes the singular -q form: ' + f.presSg + '.');
-  if (nsr.parts.some(p => !p.pp && p.note !== 'number') && !c.imperative) notes.push('Book 6 says the most common order is subject, object, verb, but Luiseño order is flexible. This keeps the English order, which the exercises in Book 5 also use.');
+  if (nsr.parts.some(p => !p.pp && p.note !== 'number') && !c.imperative) notes.push('Book 6 says the most common order is subject, object, verb, but Luiseño order is flexible. This puts objects before the verb and place phrases after it, as the Book 8 examples do.');
   if (dictNoun) notes.push('Some words after the verb are shown in dictionary form because their noun suffix is not marked in the vocabulary lists, so no object or relational ending was added.');
   if (!c.imperative && c.subject.person === '3s') notes.push('Third person “he/she/it” uses pó’ (mid distance). Other distances: ’iví’ (very near), ’óono (near), wunál (far).');
   if (!c.imperative && c.tense === 'futSimple') notes.push('Future subjects take a future ending (nóonupo, pó’po, …); the plain pronoun also works for singular subjects.');
@@ -1771,7 +1787,7 @@ function _subjectParts(subjToks, there, tense, notes) {
 }
 function _irregVerbPart(lu, tense, animPl, srcEn, notes, neg) {
   const v = VERBS.get(lu), f = conj(lu, v.cls);
-  const key = (tense === 'presSg' && animPl) ? 'presPl' : tense;
+  const key = (tense === 'presSg' && animPl) ? 'presPl' : (tense === 'inc' && animPl && f.incPl) ? 'incPl' : tense;
   let form = f[key], label = TENSE_LABEL[key];
   if (!form && key === 'futSimple') { form = f.futHab; label = TENSE_LABEL.futHab; notes.push((f.rowNotes && f.rowNotes.futSimple) || ('The books give no simple future of ' + lu + '.')); }
   if (!form) return null;
@@ -1789,6 +1805,7 @@ function tryBeLocation(t0, gen, neg) {
   for (let k = 0; k < t.length; k++) {
     if (t[k] === 'used' && t[k + 1] === 'to' && t[k + 2] === 'be') { ai = k; aj = k + 3; tense = 'usit'; break; }
     if (t[k] === 'will' && t[k + 1] === 'be') { ai = k; aj = k + 2; tense = gen ? 'futHab' : 'futSimple'; break; }
+    if ((t[k] === 'is' || t[k] === 'are') && t[k + 1] === 'going' && t[k + 2] === 'to' && t[k + 3] === 'be') { ai = k; aj = k + 4; tense = 'inc'; break; }
     if (t[k] === 'is' || t[k] === 'are') { ai = k; aj = k + 1; tense = gen ? 'presHab' : 'presSg'; break; }
     if (t[k] === 'was' || t[k] === 'were') { ai = k; aj = k + 1; tense = 'impf'; break; }
   }
@@ -1828,6 +1845,7 @@ function tryBeLocation(t0, gen, neg) {
   if (tense === 'presHab' && (lu === "'áaw" || lu === 'míyx')) notes.push('Book 8, Lesson 17: the present habitual of “be located” is irregular (’áa’ma, míyxma).');
   if (lu === 'qál' && animPl) notes.push('Several people or animals use qál (qálwun), one person or animal uses ’áaw.');
   if (lu === 'qáala') notes.push('For one inanimate thing the books use qáala (present), qál (other tenses).');
+  if (tense === 'inc') notes.push('Book 8, Lesson 21: the inceptive “going to” of a “be located” verb (-lowut / -kutum).');
   if (there) notes.push('The books often add the present noun-tense suffix (-up, …) to the first word of such a sentence, as in Yúuyitup Pa’áwnga míyq “There is snow on Mount Palomar.” It is left off here.');
   if (neg) notes.push('The books also have special “is absent” verbs (’ómmaq, yáawaq); qáy before the verb is the general way to say not.');
   return { parts, verb: vp.verb, alts: [], notes: [...new Set(notes)], text: parts.map(p => p.out).join(' ') };
@@ -2808,8 +2826,9 @@ buildVerbList();
 $('note').textContent = 'Built from the course vocabulary lists (Book 8 and the glossary) and the rules in Books 3, 5, 7 and 8: ' +
   new Set(DATA.map(d => d[1])).size + ' Luiseño words, ' + VERBS.size + ' verbs, ' + NOUNS.size + ' nouns with known noun suffixes and ' + ADJS.size + ' adjectives. Check unfamiliar forms against the lessons before using them in a sentence.';
 /*CHANGELOG-START*/
-const APP_VERSION = '1.11';
+const APP_VERSION = '1.12';
 const CHANGELOG = [
+  { v: '1.12', d: '2026-12-06', items: ['Sentences now put objects before the verb and place phrases after it (“Ya’ásh kupú’’aq kíinga …”), which follows the books’ examples more closely than English order.','Fixed the inceptive of qál (qállowut, qálkutum) and added qáala; “The book is going to be in the house” and “There are going to be three balls” now work.','Added a Practice section: original questions for each lesson, with typed or multiple-choice answers.'] },
   { v: '1.11', d: '2026-12-06', items: ['Added the inceptive, “going to” (Book 8, Lesson 21): a row in each verb’s forms (-lut / -lowut, plural -kutum), a rule in the Verbs panel, and sentence support for “I am going to…”, “we were going to…” and “you are going to be a doctor.”'] },
   { v: '1.10', d: '2026-12-06', items: ['Added about 410 words from the vocabulary lists at the start of lessons that were missing, including popíimawish (mammal), from Books 1, 5, 6, 7 and 8: animals and insects, body parts and kinship terms (as possessed stems with a leading hyphen), verbs, numbers 13–18 and 22–23, shapes, and greetings.'] },
   { v: '1.9', d: '2026-12-03', items: ['The equative chart now has a “Will be” column (nóonupo, ’ómmup, pó’po, cháamchapo, ’omómmo, pomómmo) and notes on míyxmaan and míyxuk, from Book 8, Lessons 18 and 20.'] },
@@ -2839,6 +2858,77 @@ const CHANGELOG = [
   } catch (e) {}
 })();
 /*CHANGELOG-END*/
+(function () {
+  try {
+    const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘`]/g, "'").replace(/ş/g, 's').toLowerCase().replace(/\s+/g, ' ').trim();
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    const simple = e => /^[a-z]+( [a-z]+)?$/.test(e);
+    const glossOf = new Map();
+    for (const d of DATA) if (simple(d[0]) && !glossOf.has(d[1])) glossOf.set(d[1], d[0]);
+    const CORE = ["páa'i", 'náawi', 'nóoli', 'tíiwi', 'kúp', "ló'xa", "owó''a", 'máamayu', 'pélla', "pilá'chi", "húu'uni", 'wáaya', 'yá\'', "tóoya", "má'ma", 'sámsa', 'hótti', 'mátti', 'wókki', 'túk', 'túuchi', 'héela', 'wáwwi', 'wóoyi', "yí'yi", "'árri", "héth'i", 'kíichu', "'óovi", "'ayálli", 'wukálla', "loví''i", 'náqma', 'kuşánni', "hilá''i", 'téela'];
+    const vpool = CORE.filter(l => VERBS.has(l) && glossOf.has(l)).map(l => VERBS.get(l));
+    const FORMS = [['presSg', 'present (one subject)'], ['impf', 'was / were -ing'], ['futHab', 'will be -ing'], ['inc', 'is going to (inceptive)']];
+    const EQU = [['I am', 'nóon'], ['you are', "'ómmup"], ['we are', 'cháamcha'], ['you guys are', "'omómmum"],
+      ['I was', 'nóonil'], ['you were', "'ómpil"], ['we were', 'cháamchamil'], ['you guys were', "'omómmil"],
+      ['I will be', 'nóonupo'], ['we will be', 'cháamchapo'], ['you guys will be', "'omómmo"]];
+    const vocab = DATA.filter(d => simple(d[0]) && !/ /.test(d[1]) && !/^-/.test(d[1]) && d[1].length > 2);
+    let topic = 'form', cur = null, right = 0, total = 0, missed = [];
+    const $p = id => document.getElementById(id);
+    function make() {
+      if (missed.length && Math.random() < 0.25) return missed.shift();
+      if (topic === 'equ') { const [q, a] = pick(EQU); return { type: 'type', q: 'How do you say “' + q + '” (the equative word that goes on the first word of the sentence)?', a: [a] }; }
+      if (topic === 'vocab') {
+        const d = pick(vocab), opts = [d[1]];
+        while (opts.length < 4) { const o = pick(vocab)[1]; if (!opts.includes(o)) opts.push(o); }
+        return { type: 'mc', q: 'Which Luiseño word means “' + d[0] + '”?', a: [d[1]], opts: shuffle(opts) };
+      }
+      for (let i = 0; i < 40; i++) {
+        const v = pick(vpool), f = conj(v.lu, v.cls), [k, lab] = pick(FORMS), form = f[k];
+        if (!form || /[\s/,\u00e0\u00e8\u00ec\u00f2\u00f9]/.test(form)) continue;
+        return { type: 'type', q: 'Give the “' + lab + '” form of ' + v.lu + ' (“' + glossOf.get(v.lu) + '”).', a: [form] };
+      }
+      return { type: 'type', q: 'How do you say “I am”?', a: ['nóon'] };
+    }
+    function show() {
+      cur = make(); $p('pq').textContent = cur.q; $p('pfb').textContent = ''; $p('pnext').hidden = true;
+      const box = $p('pans'); box.textContent = '';
+      if (cur.type === 'mc') {
+        cur.opts.forEach(o => { const b = el('button', 'lu', o); b.type = 'button'; b.style.margin = '0 .4rem .4rem 0'; b.addEventListener('click', () => grade(o, box)); box.append(b); });
+      } else {
+        const i = document.createElement('input'); i.type = 'text'; i.className = 'lu-input'; i.autocomplete = 'off'; i.autocapitalize = 'off'; i.spellcheck = false; i.setAttribute('aria-label', 'Your answer');
+        const b = el('button', '', 'Check'); b.type = 'button'; b.style.marginLeft = '.5rem';
+        const go = () => grade(i.value, box);
+        b.addEventListener('click', go); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+        box.append(i, b); i.focus({ preventScroll: true });
+      }
+    }
+    function grade(ans, box) {
+      if (!cur || cur.done) return;
+      if (!ans.trim()) return;
+      cur.done = true; total++;
+      const ok = cur.a.some(a => norm(a) === norm(ans));
+      if (ok) right++; else missed.push({ ...cur, done: false });
+      const fb = $p('pfb'); fb.textContent = '';
+      fb.append(ok ? 'Correct. ' : 'Not quite. The answer is ');
+      const s = el('span', 'lu', cur.a[0]); fb.append(s, '.');
+      if (!ok && cur.type === 'type' && norm(ans) !== norm(cur.a[0])) fb.append(' You typed “' + ans.trim() + '”.');
+      box.querySelectorAll('button,input').forEach(x => x.disabled = true);
+      $p('pscore').textContent = right + ' of ' + total + ' correct' + (missed.length ? ' · ' + missed.length + ' to retry' : '');
+      const n = $p('pnext'); n.hidden = false; n.focus({ preventScroll: true });
+    }
+    $p('pnext').addEventListener('click', show);
+    $p('ptopics').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      topic = b.dataset.t; right = 0; total = 0; missed = []; $p('pscore').textContent = '';
+      $p('ptopics').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      show();
+    }));
+    let started = false;
+    $p('pref').addEventListener('toggle', () => { if ($p('pref').open && !started) { started = true; show(); } });
+    window.__practice = { make: () => make(), setTopic: t => { topic = t; }, vpoolSize: vpool.length };
+  } catch (e) { console.error('practice', e); }
+})();
+
 setMode('en');
 
 </script>
