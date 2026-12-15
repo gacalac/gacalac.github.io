@@ -330,6 +330,7 @@
         <em>Simple future, stress on the ending</em>: <span class="lu">qwá'</span> → <span class="lu">qwa'ún</span>, <span class="lu">ná'</span> → <span class="lu">na'ún</span>, <span class="lu">yá'</span> → <span class="lu">ya'ún</span>, <span class="lu">yáw</span> → <span class="lu">yawún</span>, <span class="lu">'áy</span> → <span class="lu">'ayón</span>, <span class="lu">tóow</span> → <span class="lu">towún</span>, <span class="lu">'áaş</span> → <span class="lu">'áşşaan</span>, <span class="lu">şé'</span> → <span class="lu">şé'maan</span>. Others take <span class="lu">-un</span>: <span class="lu">şíi'un</span>, <span class="lu">ngó''un</span>, <span class="lu">pé''un</span>, <span class="lu">putíi'un</span>.
         <em>Past usitative</em> (used to), on the Verbs panel only: <span class="lu">míyxuk</span>, <span class="lu">'áaw'ichuk</span>, <span class="lu">qálluk</span>, <span class="lu">monúk</span>. Book 7, Lesson 22.</li>
       <li><strong>Going to (inceptive):</strong> <span class="lu">-lut</span> with one subject or a thing, <span class="lu">-kutum</span> with several people. A-verbs (not Type A) add <span class="lu">x</span> first: <span class="lu">péllaxlut</span> (is going to dance), <span class="lu">pilá'chilut</span> (is going to learn). A verb of one syllable or stressed on its last syllable takes <span class="lu">-lowut</span> instead, and then must use the formal plural: <span class="lu">putí'lowut</span>, <span class="lu">putí'kutum</span>; <span class="lu">míxlowut</span> (going to be), <span class="lu">míxkutum</span>. Other verbs may use the less formal plural <span class="lu">-tum</span> (<span class="lu">tíiwitum</span>). The noun-tense suffixes stay present: <span class="lu">Nóon tíiwilut.</span> For “was going to” add <span class="lu">míyquş</span> and use the past suffixes: <span class="lu">Nóonil tíiwilut míyquş.</span> Book 8, Lesson 21.</li>
+      <li><strong>Can / be able to (<span class="lu">-vota</span>):</strong> a possessive prefix goes on the front of the verb and <span class="lu">-vota</span> on the end: <span class="lu">Nohilá''ivotaq</span> (I can eat), <span class="lu">'ohilá''ivotaq</span> (you can), <span class="lu">Pohilá''ivotaq</span> (he / she / it, a singular animate noun, or any thing), <span class="lu">chamhilá''ivotawun</span>, <span class="lu">'omhilá''ivotawun</span>, <span class="lu">pomhilá''ivotawun</span>. A-verbs add <span class="lu">x</span> first, Type A verbs do not (<span class="lu">pomtilá''axvotawun</span> but <span class="lu">pomtéetilavotawun</span>), and other verbs add nothing (<span class="lu">'o'áamovotaq</span>). With <span class="lu">-vota</span> the verb acts like Type A, so the plural ending is <span class="lu">-wun</span>. Tenses: <span class="lu">-votaquş</span> could / was able to (the simple past is rare), <span class="lu">-votuk</span> used to be able to, <span class="lu">-votammaan</span> or <span class="lu">-votamàan</span> will be able to (no simple future), <span class="lu">-votalut</span> / <span class="lu">-votakutum</span> / <span class="lu">-votatum</span> going to be able to, plus <span class="lu">míyquş</span> for “was going to be able to.” Put <span class="lu">qáy</span> before the verb for “cannot.” Book 8, Lesson 23.</li>
       <li><strong>Wants to:</strong> a-verbs add <span class="lu">-xvichu</span>, all others <span class="lu">-vichu</span> (Type A verbs add no x). Then the tense ending: <span class="lu">-q</span> (one subject), <span class="lu">-wun</span> (several people), <span class="lu">-quş</span> wanted to, <span class="lu">-n</span> will want to, <span class="lu">-lut</span> going to want to, <span class="lu">-ma</span> generally wants to, <span class="lu">-màan</span> will be wanting to, <span class="lu">-k</span> used to want to. Book 7, Lesson 9 and Book 8, Lesson 23.</li>
     </ul>
     <p class="fine">Put <span class="lu">qáy</span> before a verb for “not.” For “don’t” in a command, put <span class="lu">Tóşşu</span> (to one person) or <span class="lu">Tóşşum</span> (to several) before the command form. An a-verb ends in <span class="lu">a</span>. A Type A verb also ends in <span class="lu">a</span> but acts like the other classes; Book 7 names the common ones, and any verb ending in <span class="lu">'na</span> or in a consonant (not <span class="lu">l</span>) plus <span class="lu">la</span> is Type A. About 90% of other verbs ending in <span class="lu">a</span> are plain a-verbs. Rules from Books 5, 7 and 8.</p>
@@ -682,6 +683,16 @@ function conj(v, cls) {
   f.incPl = wbase + 'kutum';
   f.incPlAlt = lowut ? null : wbase + 'tum';
   f.incLowut = lowut;
+  // "can / be able to", -vota (Book 8, Lesson 23): needs a possessive prefix on the verb; the verb then acts like Type A (-wun)
+  f.canSg = wbase + 'votaq';
+  f.canPl = wbase + 'votawun';
+  f.canImpf = wbase + 'votaquş';
+  f.canUsit = wbase + 'votuk';
+  f.canFutHab = wbase + 'votammaan';
+  f.canFutHabAlt = wbase + 'votamàan';
+  f.canInc = wbase + 'votalut';
+  f.canIncPl = wbase + 'votakutum';
+  f.canIncPlAlt = wbase + 'votatum';
   f.pret = preterit(v, cls);
   return applyIrreg(v, f);
 }
@@ -919,7 +930,9 @@ const TENSE_LABEL = {
   pret: 'simple past', futHab: 'will be -ing', futSimple: 'will', cmdSg: 'command to one person',
   cmdPl: 'command to two or more people', wantSg: 'wants to, one subject', wantPl: 'want to, more than one subject',
   wantImpf: 'wanted to', wantFut: 'will want to', wantInc: 'is going to want to', wantHab: 'generally wants to',
-  wantFutHab: 'will be wanting to', wantUsit: 'used to want to', usit: 'used to (past usitative)',
+  wantFutHab: 'will be wanting to', wantUsit: 'used to want to',
+  canSg: 'can / is able to, one subject', canPl: 'can / are able to, more than one subject', canImpf: 'could / was able to', canUsit: 'used to be able to',
+  canFutHab: 'will be able to', canInc: 'is going to be able to', canIncPl: 'are going to be able to (several people)', canIncPast: 'was going to be able to', usit: 'used to (past usitative)',
   inc: 'is going to (inceptive)', incPl: 'are going to (inceptive, several people)', incPast: 'was going to (inceptive)'
 };
 
@@ -937,10 +950,15 @@ function addRev(form, v, key) {
   const hit = list.find(x => x.v === v);
   if (hit) { if (!hit.keys.includes(key)) hit.keys.push(key); } else list.push({ v, keys: [key] });
 }
+const CAN_KEYS = ['canSg', 'canPl', 'canImpf', 'canUsit', 'canFutHab', 'canInc', 'canIncPl'];
+const CAN_PREFIXES = [['cham', '1p'], ["'om", '2p'], ['pom', '3p'], ['no', '1s'], ["'o", '2s'], ['po', '3s']];
+const CAN_PREF_OF = { '1s': 'no', '2s': "'o", '3s': 'po', '1p': 'cham', '2p': "'om", '3p': 'pom' };
 for (const v of VERBS.values()) {
   if (v.irregular) continue;
   const f = conj(v.lu, v.cls);
   for (const key of ['presSg', 'presPl', 'presHab', 'impf', 'futHab', 'futSimple', 'cmdSg', 'cmdPl', 'usit', 'wantSg', 'wantPl', 'inc', 'incPl', ...WANT_KEYS]) addRev(f[key], v, key);
+  for (const key of CAN_KEYS) addRev(f[key], v, key);
+  addRev(f.canIncPlAlt, v, 'canIncPl'); addRev(f.canFutHabAlt, v, 'canFutHab');
   addRev(f.incPlAlt, v, 'incPl');
   addRev(f.futHabAlt, v, 'futHab'); addRev(f.futSimpleAlt, v, 'futSimple'); addRev(f.cmdSgAlt, v, 'cmdSg'); addRev(f.cmdPlAlt, v, 'cmdPl');
   addRev(f.pret.form, v, 'pret'); addRev(f.pret.alt, v, 'pret');
@@ -952,7 +970,17 @@ function analyzeVerbForm(raw) {
     const nk = _norm(k);
     for (const [form, list] of REV) { if (_norm(form) === nk) { hits = list; break; } }
   }
-  return hits || [];
+  if (hits) return hits;
+  // -vota forms carry a possessive prefix (Book 8, Lesson 23): try again without it
+  const out = [];
+  for (const [p] of CAN_PREFIXES) {
+    if (!k.startsWith(p) || k.length <= p.length + 4) continue;
+    const rest = k.slice(p.length);
+    const hh = REV.get(rest) || [];
+    for (const h of hh) { const ks = h.keys.filter(x => /^can/.test(x)); if (ks.length) out.push({ v: h.v, keys: ks, pref: p }); }
+    if (out.length) break;
+  }
+  return out;
 }
 function revLabel(h) { return h.keys.map(k => TENSE_LABEL[k]).join(' / '); }
 
@@ -966,6 +994,9 @@ const PRON = { i: '1s', you: '2s', he: '3s', she: '3s', it: '3s', we: '1p', they
 const PRON_LU = { '1s': 'nóo', '2s': "'óm", '3s': "pó'", '1p': 'cháam', '2p': "'omóm", '3p': 'pomóm' };
 const PRON_FUT = { '1s': 'nóonupo', '2s': "'ómmup", '3s': "pó'po", '1p': 'cháamchapo', '2p': "'omómmo", '3p': 'pomómmo' };
 const PRON_EN = { '1s': 'I', '2s': 'you', '3s': 'he/she/it', '1p': 'we', '2p': 'you guys', '3p': 'they' };
+const CAN_FRAMES = [['used to be able to', 'canUsit'], ['am going to be able to', 'canInc'], ['is going to be able to', 'canInc'], ['are going to be able to', 'canInc'],
+  ['was going to be able to', 'canIncPast'], ['were going to be able to', 'canIncPast'], ['will be able to', 'canFutHab'],
+  ['am able to', 'canSg'], ['is able to', 'canSg'], ['are able to', 'canSg'], ['was able to', 'canImpf'], ['were able to', 'canImpf'], ['could', 'canImpf'], ['can', 'canSg']];
 const AUX = new Set(['am', 'is', 'are', 'was', 'were', 'will', 'do', 'does', 'did', 'not', 'be']);
 const DET = new Set(["o'clock", 'oclock', 'some', 'the', 'a', 'an', 'my', 'your', 'his', 'her', 'its', 'our', 'their', 'this', 'that', 'these', 'those']);
 const PREP = new Set(['to', 'in', 'at', 'on', 'from', 'with', 'for', 'of', 'by', 'into', 'onto', 'under', 'about']);
@@ -973,7 +1004,7 @@ const PREP = new Set(['to', 'in', 'at', 'on', 'from', 'with', 'for', 'of', 'by',
 function expandContractions(t) {
   const m = { "i'm": ['i', 'am'], "you're": ['you', 'are'], "he's": ['he', 'is'], "she's": ['she', 'is'], "it's": ['it', 'is'],
     "we're": ['we', 'are'], "they're": ['they', 'are'], "don't": ['do', 'not'], "doesn't": ['does', 'not'], "didn't": ['did', 'not'],
-    "won't": ['will', 'not'], "isn't": ['is', 'not'], "aren't": ['are', 'not'], "wasn't": ['was', 'not'], "weren't": ['were', 'not'] };
+    "won't": ['will', 'not'], "can't": ['can', 'not'], cannot: ['can', 'not'], "couldn't": ['could', 'not'], "isn't": ['is', 'not'], "aren't": ['are', 'not'], "wasn't": ['was', 'not'], "weren't": ['were', 'not'] };
   return t.flatMap(x => m[x] || [x]);
 }
 
@@ -1052,6 +1083,15 @@ function parseClause1(raw) {
   if (t[0] === 'now' && t.length > 2) { now = true; t = t.slice(1); }
   const neg = t.includes('not');
   t = t.filter(x => x !== 'not');
+  // "can / be able to" frames (Book 8, Lesson 23), taken out of the sentence and remembered as canKey
+  let canKey = null;
+  for (const [fr, key] of CAN_FRAMES) {
+    const ft = fr.split(' ');
+    for (let k = 1; k + ft.length <= t.length; k++) {
+      if (ft.every((w, j) => t[k + j] === w)) { t = [...t.slice(0, k), ...t.slice(k + ft.length)]; canKey = key; break; }
+    }
+    if (canKey) break;
+  }
   let plural = false, person = null, subjectTokens = [], i = 0, addressPl = false, subjPoss = null, subjRaw = null;
 
   // trailing "you guys" in a command
@@ -1114,6 +1154,7 @@ function parseClause1(raw) {
   else {
     const a = aux.join(' ');
     if (want) tense = wantKey;
+    else if (canKey) { if (rv.kind !== 'base') return null; tense = canKey; }
     else if (incKey) tense = incKey;
     else if (/^(am|is|are)$/.test(a)) { if (rv.kind !== 'ing') return null; tense = 'presSg'; }
     else if (/^(was|were)$/.test(a)) { if (rv.kind !== 'ing') return null; tense = 'impf'; }
@@ -1673,6 +1714,10 @@ function tryEquative(raw) {
 
 let ORDER_SOV = 'hyb';   // 'hyb' puts objects before the verb and place phrases after it
 function buildSentence(raw) {
+  // "can / be able to" sentences (Book 8, Lesson 23) go straight to the clause builder
+  let c0 = null;
+  if (/\b(able to|can|cannot|can't|could|couldn't)\b/i.test(raw)) { c0 = parseClause(raw); if (c0 && !/^can/.test(c0.tense || '')) c0 = null; }
+  if (!c0) {
   const eqs = tryEquative(raw);
   if (eqs) return eqs;
   const qs = tryQuestion(raw);
@@ -1681,7 +1726,8 @@ function buildSentence(raw) {
   if (hv) return hv;
   const irf = tryIrregFrames(raw);
   if (irf) return irf;
-  const c = parseClause(raw);
+  }
+  const c = c0 || parseClause(raw);
   if (!c) return null;
   let cands = c.rv.verbs.map(x => x.v);
   const pluralObj = c.rest.some(tok => /^(some|two|three|four|five|six|seven|eight|nine|ten|many)$/.test(tok) || (/[^s]s$/.test(tok) && !DET.has(tok)));
@@ -1707,7 +1753,7 @@ function buildSentence(raw) {
     parts.push({ src: gloss, out: form, note: TENSE_LABEL[c.addressPl ? 'cmdPl' : 'cmdSg'], isVerb: true });
   } else {
     const pron = c.subject.person
-      ? (c.tense === 'futSimple' ? PRON_FUT[c.subject.person] : c.tense === 'incPast' ? EQ_WAS[c.subject.person] : PRON_LU[c.subject.person])
+      ? (c.tense === 'futSimple' ? PRON_FUT[c.subject.person] : (c.tense === 'incPast' || c.tense === 'canIncPast') ? EQ_WAS[c.subject.person] : PRON_LU[c.subject.person])
       : null;
     if (pron) parts.push({ src: c.subject.en, out: pron });
     else if (c.subject.entry || c.subject.extra) {
@@ -1724,8 +1770,22 @@ function buildSentence(raw) {
     if (c.tense === 'presSg' && c.plural && !inanimSubj) key = 'presPl';
     if (c.tense === 'want') key = (c.plural && !inanimSubj) ? 'wantPl' : 'wantSg';
     if (c.tense === 'inc' || c.tense === 'incPast') key = (c.plural && !inanimSubj) ? 'incPl' : 'inc';
+    const isCan = /^can/.test(c.tense);
+    if (isCan) {
+      if (c.tense === 'canSg') key = (c.plural && !inanimSubj) ? 'canPl' : 'canSg';
+      else if (c.tense === 'canInc' || c.tense === 'canIncPast') key = (c.plural && !inanimSubj) ? 'canIncPl' : 'canInc';
+    }
     verbForm = f[key];
     verbNote = TENSE_LABEL[key];
+    if (isCan && verbForm) {
+      const pf = c.subject.person ? CAN_PREF_OF[c.subject.person] : ((c.plural && !inanimSubj) ? 'pom' : 'po');
+      verbForm = pf + verbForm;
+      verbNote = TENSE_LABEL[c.tense === 'canIncPast' ? 'canIncPast' : key] + ', with prefix ' + pf + '-';
+      notes.push('Book 8, Lesson 23: “can / be able to” is the suffix -vota with a possessive prefix on the verb (no- I, ’o- you, po- he / she / it or a thing, cham- we, ’om- you guys, pom- they). The verb then acts like a Type A verb (-wun for several people).');
+      if (key === 'canFutHab') notes.push('There is no simple future of -vota; the habitual future is used. Also: ' + pf + f.canFutHabAlt + '. (The m doubles or the vowel takes secondary stress, Rule 5.)');
+      if (key === 'canIncPl') notes.push('Less formal: ' + pf + f.canIncPlAlt + '.');
+      if (key === 'canImpf') notes.push('The books use -votaquş for “could / was able to”; the simple past of -vota is rare.');
+    }
     if (!verbForm && key !== 'pret' && key !== 'futSimple') { const fb = (c.plural && !inanimSubj ? f.presPl : f.presSg) || f.presSg; if (fb) { verbForm = fb; verbNote = TENSE_LABEL.presSg; notes.push('The books do not give a “' + TENSE_LABEL[key] + '” form of ' + v.lu + ', so the present form is shown.'); } }
     if (f.rowNotes && f.rowNotes[key] && verbForm === f[key]) notes.push(v.lu + ': ' + f.rowNotes[key] + '.');
     if (f.futSimpleAlt && key === 'futSimple') notes.push('Also: ' + f.futSimpleAlt + '.');
@@ -1747,6 +1807,10 @@ function buildSentence(raw) {
       }
     }
     parts.push({ src: gloss, out: verbForm, note: verbNote, isVerb: true });
+    if (c.tense === 'canIncPast' && /^can/.test(key)) {
+      parts.push({ src: 'was / were', out: 'míyquş', note: 'was / were' });
+      notes.push('For “was going to be able to,” míyquş follows the verb and the past equative suffix goes on the first word (cháamchamil, …).');
+    }
     if (c.tense === 'incPast' && (key === 'inc' || key === 'incPl') && verbForm === f[key]) {
       parts.push({ src: 'was / were', out: 'míyquş', note: 'was / were' });
       notes.push('For “was going to,” míyquş follows the verb and the past equative suffix goes on the first word (nóonil, ’ómpil, …); Book 8, Lesson 21.');
@@ -2434,6 +2498,9 @@ function verbFormsPanel(v) {
     ...(f.table && f.wantSg === null ? [] : [['wants to (one)', f.wantSg], ['want to (several)', f.wantPl],
     ['wanted to', f.wantImpf], ['will want to', f.wantFut], ['is going to want to', f.wantInc],
     ['generally wants to', f.wantHab], ['will be wanting to', f.wantFutHab], ['used to want to', f.wantUsit]]),
+    ...(f.table ? [] : [['can (I, with no-)', 'no' + f.canSg, null, 'Book 8, Lesson 23: the prefix changes with the subject: no- I, ’o- you, po- he / she / it, cham- we, ’om- you guys, pom- they'], ['can (we, with cham-)', 'cham' + f.canPl], ['could / was able to (I)', 'no' + f.canImpf],
+      ['used to be able to (I)', 'no' + f.canUsit], ['will be able to (I)', 'no' + f.canFutHab, 'no' + f.canFutHabAlt], ['is going to be able to (I)', 'no' + f.canInc],
+      ['are going to be able to (we)', 'cham' + f.canIncPl, 'cham' + f.canIncPlAlt]]),
     ...(f.table ? [] : [['noun: the act of ' + verbGloss(v), DERIVED_BY_VERB.get(v.lu)]])
   ];
   const wrap = el('div', 'scroll');
@@ -2826,8 +2893,9 @@ buildVerbList();
 $('note').textContent = 'Built from the course vocabulary lists (Book 8 and the glossary) and the rules in Books 3, 5, 7 and 8: ' +
   new Set(DATA.map(d => d[1])).size + ' Luiseño words, ' + VERBS.size + ' verbs, ' + NOUNS.size + ' nouns with known noun suffixes and ' + ADJS.size + ' adjectives. Check unfamiliar forms against the lessons before using them in a sentence.';
 /*CHANGELOG-START*/
-const APP_VERSION = '1.12';
+const APP_VERSION = '1.13';
 const CHANGELOG = [
+  { v: '1.13', d: '2026-12-15', items: ['Added “can / be able to,” the suffix -vota with a possessive prefix (Book 8, Lesson 23): rows in each verb’s forms, a rule in the Verbs panel, and sentences such as “I can eat,” “The men could not drink milk,” “They will be able to dance” and “We were going to be able to go.”','Luiseño → English now recognizes -vota forms with their prefix (nohilá’’ivotaq, pompéllaxvotammaan).','Practice now includes “can” forms.'] },
   { v: '1.12', d: '2026-12-06', items: ['Sentences now put objects before the verb and place phrases after it (“Ya’ásh kupú’’aq kíinga …”), which follows the books’ examples more closely than English order.','Fixed the inceptive of qál (qállowut, qálkutum) and added qáala; “The book is going to be in the house” and “There are going to be three balls” now work.','Added a Practice section: original questions for each lesson, with typed or multiple-choice answers.'] },
   { v: '1.11', d: '2026-12-06', items: ['Added the inceptive, “going to” (Book 8, Lesson 21): a row in each verb’s forms (-lut / -lowut, plural -kutum), a rule in the Verbs panel, and sentence support for “I am going to…”, “we were going to…” and “you are going to be a doctor.”'] },
   { v: '1.10', d: '2026-12-06', items: ['Added about 410 words from the vocabulary lists at the start of lessons that were missing, including popíimawish (mammal), from Books 1, 5, 6, 7 and 8: animals and insects, body parts and kinship terms (as possessed stems with a leading hyphen), verbs, numbers 13–18 and 22–23, shapes, and greetings.'] },
@@ -2868,7 +2936,8 @@ const CHANGELOG = [
     for (const d of DATA) if (simple(d[0]) && !glossOf.has(d[1])) glossOf.set(d[1], d[0]);
     const CORE = ["páa'i", 'náawi', 'nóoli', 'tíiwi', 'kúp', "ló'xa", "owó''a", 'máamayu', 'pélla', "pilá'chi", "húu'uni", 'wáaya', 'yá\'', "tóoya", "má'ma", 'sámsa', 'hótti', 'mátti', 'wókki', 'túk', 'túuchi', 'héela', 'wáwwi', 'wóoyi', "yí'yi", "'árri", "héth'i", 'kíichu', "'óovi", "'ayálli", 'wukálla', "loví''i", 'náqma', 'kuşánni', "hilá''i", 'téela'];
     const vpool = CORE.filter(l => VERBS.has(l) && glossOf.has(l)).map(l => VERBS.get(l));
-    const FORMS = [['presSg', 'present (one subject)'], ['impf', 'was / were -ing'], ['futHab', 'will be -ing'], ['inc', 'is going to (inceptive)']];
+    const FORMS = [['presSg', 'present (one subject)', ''], ['impf', 'was / were -ing', ''], ['futHab', 'will be -ing', ''], ['inc', 'is going to (inceptive)', ''],
+      ['canSg', '“I can …” (prefix no- + verb + -vota)', 'no'], ['canInc', '“I am going to be able to …” (prefix no-)', 'no']];
     const EQU = [['I am', 'nóon'], ['you are', "'ómmup"], ['we are', 'cháamcha'], ['you guys are', "'omómmum"],
       ['I was', 'nóonil'], ['you were', "'ómpil"], ['we were', 'cháamchamil'], ['you guys were', "'omómmil"],
       ['I will be', 'nóonupo'], ['we will be', 'cháamchapo'], ['you guys will be', "'omómmo"]];
@@ -2884,9 +2953,9 @@ const CHANGELOG = [
         return { type: 'mc', q: 'Which Luiseño word means “' + d[0] + '”?', a: [d[1]], opts: shuffle(opts) };
       }
       for (let i = 0; i < 40; i++) {
-        const v = pick(vpool), f = conj(v.lu, v.cls), [k, lab] = pick(FORMS), form = f[k];
+        const v = pick(vpool), f = conj(v.lu, v.cls), [k, lab, pre] = pick(FORMS), form = f[k] && pre + f[k];
         if (!form || /[\s/,\u00e0\u00e8\u00ec\u00f2\u00f9]/.test(form)) continue;
-        return { type: 'type', q: 'Give the “' + lab + '” form of ' + v.lu + ' (“' + glossOf.get(v.lu) + '”).', a: [form] };
+        return { type: 'type', q: 'Give the ' + (pre ? '' : '“') + lab + (pre ? '' : '”') + ' form of ' + v.lu + ' (“' + glossOf.get(v.lu) + '”).', a: [form] };
       }
       return { type: 'type', q: 'How do you say “I am”?', a: ['nóon'] };
     }
